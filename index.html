@@ -1,0 +1,321 @@
+
+
+Save this code as `index.html` and open it in your browser.
+
+```html
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Career Compass</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: Arial, sans-serif;
+    }
+
+    body {
+      background: #f5f7fb;
+      color: #333;
+      line-height: 1.6;
+    }
+
+    header {
+      background: linear-gradient(135deg, #4f46e5, #06b6d4);
+      color: white;
+      padding: 80px 20px;
+      text-align: center;
+    }
+
+    header h1 {
+      font-size: 3rem;
+      margin-bottom: 15px;
+    }
+
+    header p {
+      max-width: 700px;
+      margin: auto;
+      font-size: 1.1rem;
+    }
+
+    .btn {
+      display: inline-block;
+      margin-top: 25px;
+      padding: 12px 28px;
+      background: white;
+      color: #4f46e5;
+      text-decoration: none;
+      border-radius: 8px;
+      font-weight: bold;
+      transition: 0.3s;
+    }
+
+    .btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 20px rgba(68, 132, 26, 0.15);
+    }
+
+    section {
+      padding: 60px 20px;
+      max-width: 1200px;
+      margin: auto;
+    }
+
+    h2 {
+      text-align: center;
+      margin-bottom: 40px;
+      color: #1f2937;
+      font-size: 2rem;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 20px;
+    }
+
+    .card {
+      background: white;
+      padding: 25px;
+      border-radius: 12px;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.08);
+      transition: 0.3s;
+    }
+
+    .card:hover {
+      transform: translateY(-5px);
+    }
+
+    .card h3 {
+      color: #4f46e5;
+      margin-bottom: 10px;
+    }
+
+    .quiz {
+      background: white;
+      padding: 30px;
+      border-radius: 12px;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.08);
+      max-width: 800px;
+      margin: auto;
+    }
+
+    .question {
+      margin-bottom: 25px;
+    }
+
+    .question label {
+      display: block;
+      font-weight: bold;
+      margin-bottom: 10px;
+    }
+
+    .question select {
+      width: 100%;
+      padding: 10px;
+      border: 1px solid #ccc;
+      border-radius: 8px;
+    }
+
+    .submit-btn {
+      width: 100%;
+      padding: 12px;
+      background: #4f46e5;
+      color: white;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      font-size: 1rem;
+      font-weight: bold;
+    }
+
+    .submit-btn:hover {
+      background: #4338ca;
+    }
+
+    #result {
+      display: none;
+      margin-top: 30px;
+      background: #eef2ff;
+      padding: 20px;
+      border-radius: 10px;
+      text-align: center;
+    }
+
+    footer {
+      background: #111827;
+      color: white;
+      text-align: center;
+      padding: 25px;
+      margin-top: 40px;
+    }
+
+    @media (max-width: 768px) {
+      header h1 {
+        font-size: 2.2rem;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Hero Section -->
+  <header>
+    <h1>Career Compass</h1>
+    <p>
+      Discover the perfect career domain based on your interests, skills,
+      and personality.
+    </p>
+    <a href="#quiz" class="btn">Start Assessment</a>
+  </header>
+
+  <!-- Features -->
+  <section>
+    <h2>Why Use Career Compass?</h2>
+    <div class="grid">
+      <div class="card">
+        <h3>Interest Analysis</h3>
+        <p>Identify what you truly enjoy and where your passion lies.</p>
+      </div>
+      <div class="card">
+        <h3>Skill Assessment</h3>
+        <p>Evaluate your strengths in coding, communication, and creativity.</p>
+      </div>
+      <div class="card">
+        <h3>Smart Recommendations</h3>
+        <p>Get personalized domain suggestions like AI, Web Development, or Design.</p>
+      </div>
+      <div class="card">
+        <h3>Learning Roadmap</h3>
+        <p>Receive guidance on what to learn next to succeed.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Quiz Section -->
+  <section id="quiz">
+    <h2>Career Assessment Quiz</h2>
+    <div class="quiz">
+
+      <div class="question">
+        <label>1. Do you enjoy coding?</label>
+        <select id="coding">
+          <option value="0">Select</option>
+          <option value="5">Very Much</option>
+          <option value="3">Somewhat</option>
+          <option value="1">Not Really</option>
+        </select>
+      </div>
+
+      <div class="question">
+        <label>2. Do you like mathematics?</label>
+        <select id="math">
+          <option value="0">Select</option>
+          <option value="5">Very Much</option>
+          <option value="3">Somewhat</option>
+          <option value="1">Not Really</option>
+        </select>
+      </div>
+
+      <div class="question">
+        <label>3. Are you creative?</label>
+        <select id="creative">
+          <option value="0">Select</option>
+          <option value="5">Very Much</option>
+          <option value="3">Somewhat</option>
+          <option value="1">Not Really</option>
+        </select>
+      </div>
+
+      <div class="question">
+        <label>4. Do you enjoy solving problems?</label>
+        <select id="problem">
+          <option value="0">Select</option>
+          <option value="5">Very Much</option>
+          <option value="3">Somewhat</option>
+          <option value="1">Not Really</option>
+        </select>
+      </div>
+
+      <button class="submit-btn" onclick="analyzeCareer()">
+        Get Recommendation
+      </button>
+
+      <div id="result">
+        <h3>Your Recommended Domain</h3>
+        <p id="careerText"></p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Domains -->
+  <section>
+    <h2>Popular Career Domains</h2>
+    <div class="grid">
+      <div class="card">
+        <h3>Web Development</h3>
+        <p>Build websites and web applications.</p>
+      </div>
+      <div class="card">
+        <h3>Data Science</h3>
+        <p>Analyze data and build predictive models.</p>
+      </div>
+      <div class="card">
+        <h3>Artificial Intelligence</h3>
+        <p>Create intelligent systems and machine learning models.</p>
+      </div>
+      <div class="card">
+        <h3>UI/UX Design</h3>
+        <p>Design user-friendly interfaces and experiences.</p>
+      </div>
+      <div class="card">
+        <h3>Cybersecurity</h3>
+        <p>Protect systems and networks from attacks.</p>
+      </div>
+      <div class="card">
+        <h3>Defence Services</h3>
+        <p>Serve the nation through armed forces and leadership roles.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <p>© 2026 Career Compass | Built by Divyanshu Gaud</p>
+  </footer>
+
+  <script>
+    function analyzeCareer() {
+      const coding = parseInt(document.getElementById('coding').value);
+      const math = parseInt(document.getElementById('math').value);
+      const creative = parseInt(document.getElementById('creative').value);
+      const problem = parseInt(document.getElementById('problem').value);
+
+      const techScore = coding + math + problem;
+      const designScore = creative + coding;
+
+      let recommendation = '';
+
+      if (techScore >= 12) {
+        recommendation =
+          'Software Engineering, Artificial Intelligence, or Data Science';
+      } else if (designScore >= 8) {
+        recommendation = 'UI/UX Design or Frontend Development';
+      } else if (problem >= 5) {
+        recommendation = 'Cybersecurity or Quality Assurance';
+      } else {
+        recommendation =
+          'Business, Management, Communication, or General Engineering';
+      }
+
+      document.getElementById('careerText').textContent = recommendation;
+      document.getElementById('result').style.display = 'block';
+      document.getElementById('result').scrollIntoView({ behavior: 'smooth' });
+    }
+  </script>
+</body>
+</html>
+```
